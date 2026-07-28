@@ -1,0 +1,13 @@
+{
+  "name": "taiyo-note-skills",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "npm test && npx --yes skills add . --list"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
