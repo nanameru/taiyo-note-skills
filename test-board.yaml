@@ -1,0 +1,22 @@
+version: 1
+project:
+  name: "taiyo-note-skills"
+  test_command: "npm test"
+  repo: "nanameru/taiyo-note-skills"
+
+source_roots:
+  - skills
+  - tests
+
+cases:
+  - id: TC-001
+    title: "初回セットアップ付きnote記事作成: 未設定の利用者が初回セットアップを完了し、記事を下書き作成できる"
+    feature: "初回セットアップ付きnote記事作成"
+    scenario: "未設定の利用者が初回セットアップを完了し、記事を下書き作成できる"
+    status: done
+    priority: medium
+    type: integration
+    source: [skills/note-publish/SKILL.md]
+    test_file: "tests/config.test.mjs"
+    issues: [1]
+    notes: "初回未設定の検出、設定初期化、安全制約、定期実行プロンプト生成を npm test で検証する。"

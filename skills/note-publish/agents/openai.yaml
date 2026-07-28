@@ -1,0 +1,7 @@
+interface:
+  display_name: "Note Publish"
+  short_description: "初回設定から記事執筆・サムネ・定期下書きまで支援"
+  default_prompt: "Use $note-publish to run the first-time setup or create my next note.com article."
+
+policy:
+  allow_implicit_invocation: true

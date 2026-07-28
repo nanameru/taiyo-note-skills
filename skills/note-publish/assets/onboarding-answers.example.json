@@ -1,0 +1,53 @@
+{
+  "profile": {
+    "topics": ["生成AIの実務活用", "仕事の自動化"],
+    "audience": "新しいツールを実務へ取り入れたい人",
+    "goal": "読者が次の一歩を実行できる記事を届ける",
+    "language": "ja",
+    "tone": "簡潔で具体的なです・ます調",
+    "target_chars": {
+      "min": 2000,
+      "max": 4000
+    },
+    "prohibited_topics": [],
+    "sources": [
+      {
+        "type": "manual",
+        "location": "毎回ユーザーが指定",
+        "label": "主素材"
+      }
+    ]
+  },
+  "workflow": {
+    "outline_approval": "interactive",
+    "default_result": "local_draft",
+    "fact_check": true,
+    "include_toc": true,
+    "access_model": "ask_each_time",
+    "tags": []
+  },
+  "thumbnail": {
+    "mode": "ask_each_time",
+    "style": "内容が一目で分かる、余白のある編集デザイン",
+    "palette": [],
+    "text_policy": "short_title",
+    "reference_assets": [],
+    "require_review": true
+  },
+  "schedule": {
+    "enabled": false,
+    "cadence": "manual",
+    "days": [],
+    "time": "09:00",
+    "timezone": "Asia/Tokyo",
+    "articles_per_run": 1,
+    "runner": "manual",
+    "on_missed": "skip",
+    "deliverable": "local_draft"
+  },
+  "safety": {
+    "publish_requires_fresh_confirmation": true,
+    "allow_scheduled_publish": false,
+    "store_credentials": false
+  }
+}
