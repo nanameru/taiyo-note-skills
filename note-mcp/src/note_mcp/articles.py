@@ -315,55 +315,6 @@ async def delete_draft(article_key: str) -> dict[str, Any]:
     return {"key": article_key, "deleted": True}
 
 
-async def delete_all_drafts(*, confirm: bool = False) -> dict[str, Any]:
-    """Bulk-delete all drafts. confirm=False returns a preview, confirm=True actually deletes."""
-    drafts: list[dict[str, Any]] = []
-    page = 1
-    async with NoteClient() as client:
-        while page <= 100:
-            response = await client.get(
-                "/v2/note_list/contents",
-                params={"publish_status": "draft", "page": page},
-            )
-            data = response.get("data", {})
-            notes = data.get("notes", [])
-            if not notes:
-                break
-            for n in notes:
-                if n.get("key"):
-                    drafts.append(
-                        {"key": n["key"], "title": n.get("name", ""), "id": n.get("id")}
-                    )
-            if data.get("isLastPage"):
-                break
-            page += 1
-
-    if not confirm:
-        return {
-            "preview": True,
-            "total": len(drafts),
-            "drafts": drafts[:30],
-            "message": f"{len(drafts)} 件の下書きを削除します。confirm=True で実行。",
-        }
-
-    deleted: list[str] = []
-    failed: list[dict[str, str]] = []
-    async with NoteClient() as client:
-        for d in drafts:
-            try:
-                await client.delete(f"/v1/notes/n/{d['key']}")
-                deleted.append(d["key"])
-            except Exception as exc:
-                failed.append({"key": d["key"], "error": str(exc)[:200]})
-
-    return {
-        "deleted_count": len(deleted),
-        "failed_count": len(failed),
-        "deleted_keys": deleted,
-        "failed": failed,
-    }
-
-
 async def insert_body_image(
     article_id: str,
     image_url: str,

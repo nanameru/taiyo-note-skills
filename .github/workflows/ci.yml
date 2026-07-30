@@ -18,5 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm test
-      - run: npx --yes skills add . --list
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm run check

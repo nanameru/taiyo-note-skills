@@ -1,12 +1,12 @@
-# note-mcp-lite
+# note-mcp
 
-note-article-skill のために書き起こした、**自己治癒型 MCP サーバ**。
+`note-article-skill` のために書き起こし、`taiyo-note-skills` に同梱した**自己治癒型 MCP サーバ**。
 
 ## drillan/note-mcp との違い
 
-| 項目 | drillan/note-mcp | note-mcp-lite |
+| 項目 | drillan/note-mcp | 同梱note-mcp |
 |---|---|---|
-| Cookie 保存先 | OS keyring | ファイル `~/.note-mcp-lite/session.json` (mode 0600) |
+| Cookie 保存先 | OS keyring | ファイル `~/.note-mcp/session.json` (mode 0600) |
 | Cookie 自動更新 | ❌（rotate を捕まえない） | ✅ **毎レスポンスで Set-Cookie を反映** |
 | 401 時の挙動 | エラー → 手動ログイン必須 | ✅ **キーチェーンの認証情報で自動再ログイン** |
 | 依存 | playwright + keyring + markdown-it + ... | playwright + keyring + markdown-it + httpx のみ |
@@ -17,17 +17,16 @@ note-article-skill のために書き起こした、**自己治癒型 MCP サー
 ## 仕組み（自己治癒の核）
 
 note.com の `_note_session_v5` Cookie は **API リクエスト1回ごとに rotate** します。  
-note-mcp-lite は `httpx` のレスポンスごとに `Set-Cookie` を捕まえてファイルに書き戻すので、**セッションが古くならない**。
+同梱note-mcpは `httpx` のレスポンスごとに `Set-Cookie` を捕まえてファイルに書き戻すので、**セッションが古くならない**。
 
 それでも 401 が返ってきた場合は、OS キーチェーンに保存した email/password を使って **無人で Playwright を立ち上げ → 再ログイン → 同じリクエストをリトライ** します。
 
 ## インストール
 
 ```bash
-cd /path/to/note-article-skill/note-mcp-lite
-uv venv
-uv pip install -e .
-.venv/bin/playwright install chromium
+cd /path/to/taiyo-note-skills
+uv sync --directory note-mcp
+uv run --directory note-mcp playwright install chromium
 ```
 
 または `pip install -e .` でも可（Python 3.11+）。
@@ -45,7 +44,7 @@ uv pip install -e .
       "args": [
         "run",
         "--directory",
-        "/path/to/note-article-skill/note-mcp-lite",
+        "/path/to/taiyo-note-skills/note-mcp",
         "python",
         "-m",
         "note_mcp_lite"
@@ -83,12 +82,14 @@ uv pip install -e .
 
 - Markdown→HTML 変換は基本機能のみ（CommonMark + UUID付与）。drillan 版にあった **YouTube/Twitter 自動 embed** は未実装 — 必要なら埋め込み用 URL を直接 Markdown にペーストする運用で代用可。
 - アイキャッチの **1280:670 強制** は MCP 内で行わない。アップロード前に skill 側（`sips` 等）でクロップしておく必要があります。
-- セッションファイルが破損した場合は `~/.note-mcp-lite/session.json` を削除して `note_login` から再開。
+- セッションファイルが破損した場合は `~/.note-mcp/session.json` を削除して `note_login` から再開。
 
 ## ライセンス
 
-[note-article-skill License](../LICENSE)（ソース利用可・帰属表示必須・再パッケージ販売禁止）に従います。
+[note-article-skill License](LICENSE)（ソース利用可・帰属表示必須・再パッケージ販売禁止）に従います。
 
 ## クレジット
+
+Built on [note-article-skill](https://github.com/nanameru/note-article-skill).
 
 API エンドポイントの構造（`/v1/text_notes/draft_save` の挙動など）は [drillan/note-mcp](https://github.com/drillan/note-mcp) を参考にリバースエンジニアリングを進めました。本実装はゼロから書き起こしたオリジナルですが、上流の知見に深く感謝します。

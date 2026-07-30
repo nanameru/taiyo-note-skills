@@ -1,0 +1,78 @@
+note-article-skill License
+Copyright (c) 2026 nanameru
+SPDX-Identifier: LicenseRef-NotearticleSkill-1.0
+Source-available license; NOT OSI-approved.
+
+================================================================================
+English
+================================================================================
+
+1. Grant of License
+
+Subject to the terms of this License, the Licensor hereby grants you a
+worldwide, royalty-free, non-exclusive license to:
+
+  (a) use the Software for any lawful purpose, including commercial use
+      within your own products, services, or workflows;
+  (b) reproduce, modify, and create derivative works of the Software;
+  (c) distribute the Software or derivative works as part of a larger
+      product whose primary value is not this Software itself.
+
+2. Attribution Requirement
+
+Any redistribution, public deployment, or use that exposes the Software
+(or substantial portions of it) to third parties MUST include a clearly
+visible reference to the original source repository:
+
+    "Built on note-article-skill (https://github.com/nanameru/note-article-skill)"
+
+The reference must appear in at least one of: the project README, the
+"About" page of any product that incorporates this Software, the LICENSE
+or NOTICE file, or in-product documentation.
+
+3. Prohibition on Repackaged Resale
+
+You may NOT, without prior written permission from the Licensor:
+
+  (a) sell, license, or otherwise commercially distribute the Software,
+      a derivative work of it, or a repackaged version of it as a
+      stand-alone product or kit whose primary purpose substantially
+      duplicates this Software (i.e., a competing "note article
+      automation skill / kit");
+  (b) offer this Software (or a substantial derivative of it) as a paid
+      managed service whose principal feature is its functionality.
+
+For clarity: integrating this Software into a larger application,
+website, or service whose primary value is something else (e.g., your
+own SaaS product, your own writing platform, your client work) is
+expressly permitted under Section 1.
+
+4. Preservation of Notices
+
+You must retain all copyright, license, and attribution notices in the
+Software. Removing or obscuring them is a material breach.
+
+5. Third-Party Components
+
+This repository may reference or include patches against third-party
+software (notably drillan/note-mcp). Such references are governed by
+their own terms; this License grants no rights over them.
+
+6. Disclaimer of Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+
+7. Limitation of Liability
+
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+8. Termination
+
+If you breach this License, your rights under it terminate automatically.
+You may cure breaches related to attribution within 30 days of becoming
+aware of the breach to reinstate your rights.

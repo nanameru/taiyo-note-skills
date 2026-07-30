@@ -1,6 +1,6 @@
 # taiyo-note-skills
 
-初回セットアップから記事の企画・調査・執筆・サムネイル作成・定期下書きまで扱う、汎用のnote.com Agent Skillです。
+初回セットアップから記事の企画・調査・執筆・サムネイル作成・定期下書きまで扱う、汎用のnote.com Agent Skillとnote MCPのセットです。
 
 個人固有のブランド、プラン名、価格、アカウントID、CTA画像を含みません。利用者ごとの運用方針は、最初にSkillを呼び出したときに対話で設定します。
 
@@ -14,8 +14,11 @@
 - ローカルMarkdownまたはnote.com下書きの作成
 - 手動、毎日、毎週、カスタム定期実行の設定
 - 公開前の人間承認ゲート
+- note.comの認証確認、下書き作成・更新、画像アップロード、プレビュー取得を行うMCP
 
 ## インストール
+
+### Skillだけを使う
 
 ```bash
 npx skills add nanameru/taiyo-note-skills --skill note-publish
@@ -26,6 +29,63 @@ npx skills add nanameru/taiyo-note-skills --skill note-publish
 ```bash
 npx skills add nanameru/taiyo-note-skills --list
 ```
+
+この方法では `note-publish` Skillだけがインストールされます。ローカルMarkdownの作成には十分ですが、note.comへ下書きを作るには、次のnote MCPセットアップも行ってください。
+
+### Skillと同梱note MCPを使う
+
+前提:
+
+- Python 3.11以上
+- [uv](https://docs.astral.sh/uv/)
+- MCPに対応したCodex、Claude Codeなどのクライアント
+
+```bash
+git clone https://github.com/nanameru/taiyo-note-skills.git
+cd taiyo-note-skills
+npx skills add . --skill note-publish
+uv sync --directory note-mcp
+uv run --directory note-mcp playwright install chromium
+```
+
+Codexの `~/.codex/config.toml` には、clone先の絶対パスを使って登録します。
+
+```toml
+[mcp_servers.note-mcp]
+command = "uv"
+args = [
+  "run",
+  "--directory",
+  "/absolute/path/to/taiyo-note-skills/note-mcp",
+  "python",
+  "-m",
+  "note_mcp",
+]
+```
+
+Claude CodeなどJSON形式のMCP設定では、同じサーバーを次のように登録します。
+
+```json
+{
+  "mcpServers": {
+    "note-mcp": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "/absolute/path/to/taiyo-note-skills/note-mcp",
+        "python",
+        "-m",
+        "note_mcp"
+      ],
+      "env": {}
+    }
+  }
+}
+```
+
+クライアントを再起動した後、`note_check_auth` で接続状態を確認してください。未ログインの場合は、チャットへメールアドレスやパスワードを書かず、引数なしの `note_login` でブラウザから手動ログインする方法を優先してください。
 
 ## 最初の使い方
 
@@ -56,14 +116,16 @@ note-publishで次の記事を書いて
 
 ## note連携
 
-記事執筆とローカル保存はnote連携なしでも利用できます。note.comへ下書きを作る場合は、利用中のエージェントに、認証確認、下書き作成・更新、画像アップロード、プレビュー取得などを行えるnote対応コネクタが必要です。
+記事執筆とローカル保存はnote連携なしでも利用できます。このリポジトリの `note-mcp/` には、認証確認、下書き作成・更新、画像アップロード、プレビュー取得、有料設定、公開などを行えるMCPサーバーを同梱しています。すでに互換性のあるnote対応コネクタを使っている場合は、切り替えずにそのまま利用できます。
 
-このリポジトリは特定のアカウント、認証情報、固定プランキーを同梱しません。note側の仕様や利用規約を確認し、自分または明示的に管理権限を与えられたアカウントだけを操作してください。
+このリポジトリは特定のアカウント、認証情報、固定プランキーを同梱しません。MCPはnote.comの非公開APIを利用するため、仕様変更で動作しなくなる可能性があります。note側の仕様や利用規約を確認し、自分または明示的に管理権限を与えられたアカウントだけを操作してください。
 
 ## 開発
 
 ```bash
 npm test
+npm run check
+python3 -m compileall -q note-mcp/src
 python3 /path/to/skill-creator/scripts/quick_validate.py skills/note-publish
 npx skills add . --list
 ```
@@ -72,4 +134,7 @@ npx skills add . --list
 
 ## ライセンス
 
-[MIT License](LICENSE)
+- `note-publish` Skillとリポジトリ共通ファイル: [MIT License](LICENSE)
+- `note-mcp/`: [note-article-skill License](note-mcp/LICENSE)
+
+同梱MCPは [nanameru/note-article-skill](https://github.com/nanameru/note-article-skill) を基にしています。

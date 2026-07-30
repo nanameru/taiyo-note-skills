@@ -1,8 +1,8 @@
 """FastMCP server for note-mcp.
 
 Exposes the same tool names as drillan/note-mcp where possible (note_login,
-note_check_auth, note_create_draft, etc.), so the existing note-article-skill
-keeps working without changes.
+note_check_auth, note_create_draft, etc.), so compatible note Skills keep
+working without changes.
 """
 
 from __future__ import annotations
@@ -118,7 +118,7 @@ async def note_logout() -> str:
 
 @mcp.tool()
 async def note_set_username(
-    username: Annotated[str, "note のURL名（例: nanataitai）"],
+    username: Annotated[str, "note のURL名（例: your_username）"],
 ) -> str:
     """ユーザー名を手動セット（自動取得失敗時のフォールバック）。"""
     saved = session_store.load_session() or {}
@@ -251,17 +251,6 @@ async def note_delete_draft(
     """下書きを削除します（公開済みは削除不可）。"""
     try:
         return await articles_api.delete_draft(article_key)
-    except Exception as exc:
-        return {"error": _format_error(exc)}
-
-
-@mcp.tool()
-async def note_delete_all_drafts(
-    confirm: Annotated[bool, "True で実削除。False ならプレビューのみ返す"] = False,
-) -> dict[str, Any]:
-    """下書きを一括削除します。デフォルトは preview モード。"""
-    try:
-        return await articles_api.delete_all_drafts(confirm=confirm)
     except Exception as exc:
         return {"error": _format_error(exc)}
 

@@ -1,4 +1,7 @@
 .DS_Store
+.serena/
+.venv/
+__pycache__/
 node_modules/
 coverage/
 .note-publish/

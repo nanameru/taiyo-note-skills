@@ -1,7 +1,7 @@
 [project]
 name = "note-mcp"
 version = "0.1.0"
-description = "Self-healing MCP server for note.com (built for note-article-skill)"
+description = "Self-healing MCP server for note.com, bundled with taiyo-note-skills"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "LicenseRef-NotearticleSkill-1.0" }
