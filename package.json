@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check": "npm test && npx --yes skills add . --list"
+    "check:mcp": "python3 -m compileall -q note-mcp/src",
+    "check": "npm test && npm run check:mcp && npx --yes skills add . --list"
   },
   "engines": {
     "node": ">=20"

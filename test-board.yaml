@@ -1,11 +1,12 @@
 version: 1
 project:
   name: "taiyo-note-skills"
-  test_command: "npm test"
+  test_command: "npm run check"
   repo: "nanameru/taiyo-note-skills"
 
 source_roots:
   - skills
+  - note-mcp
   - tests
 
 cases:
@@ -20,3 +21,14 @@ cases:
     test_file: "tests/config.test.mjs"
     issues: [1]
     notes: "初回未設定の検出、設定初期化、安全制約、定期実行プロンプト生成を npm test で検証する。"
+  - id: TC-002
+    title: "note MCP同梱: 利用者がリポジトリからMCPを導入し、Skillが主要ツールを発見できる"
+    feature: "note MCP同梱"
+    scenario: "利用者がリポジトリからMCPを導入し、Skillが主要ツールを発見できる"
+    status: done
+    priority: high
+    type: integration
+    source: [note-mcp/src/note_mcp/server.py, skills/note-publish/references/note-mcp-setup.md]
+    test_file: "tests/repo-policy.test.mjs"
+    issues: [3]
+    notes: "MCPの主要ツール、Python要件、独立ライセンス、Skill内セットアップ案内を静的テストし、Python構文をnpm run checkで検証する。"

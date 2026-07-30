@@ -25,8 +25,9 @@ node <skill-dir>/scripts/note_publish_config.mjs status --dir <project>/.note-pu
 - Article planning, research, writing, revision, or note draft creation: read [references/article-workflow.md](references/article-workflow.md).
 - Eyecatch or thumbnail work: read [references/thumbnail-workflow.md](references/thumbnail-workflow.md).
 - Recurring or unattended runs: read [references/scheduling.md](references/scheduling.md).
+- note MCP installation, registration, authentication, or connection troubleshooting: read [references/note-mcp-setup.md](references/note-mcp-setup.md).
 
-Read only the references needed for the current request. During a first setup, read all four because onboarding collects every category.
+Read only the references needed for the current request. During a first setup, read the onboarding, article, thumbnail, and scheduling references because onboarding collects every category. Read the MCP setup reference too when the configured result requires a note.com draft and compatible note tools are not already available.
 
 ## Core Workflow
 
@@ -43,8 +44,10 @@ Read only the references needed for the current request. During a first setup, r
 
 ## Note Operation Rules
 
-- Discover available note tools at runtime. Common capabilities include authentication check, draft creation/update, image upload, preview retrieval, plan listing, paid separator setup, and publishing.
+- Discover available note tools at runtime. This repository includes a compatible implementation under `note-mcp/`; a Skills CLI-only install does not copy that sibling directory, so follow [references/note-mcp-setup.md](references/note-mcp-setup.md) when tools are missing.
+- Common capabilities include authentication check, draft creation/update, image upload, preview retrieval, plan listing, paid separator setup, and publishing.
 - Work only with an account the user is authorized to operate.
+- Prefer interactive browser login. Never ask the user to paste a note password into chat or save credentials in the publishing profile.
 - Resolve magazines and membership plans from the active account. Never embed account IDs, plan keys, usernames, or fixed prices in this Skill.
 - Ask for price and paid/member settings when relevant. Do not infer them from another user or prior account.
 - If note tools are unavailable, finish local Markdown and assets, then report the missing capability. Do not claim a remote draft exists.
