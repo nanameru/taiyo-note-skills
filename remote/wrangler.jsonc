@@ -8,5 +8,5 @@
   "containers": [{"class_name":"NoteContainer","image":"./Dockerfile","max_instances":1,"name":"note-mcp-backend"}],
   "durable_objects": {"bindings":[{"class_name":"NoteContainer","name":"NOTE_CONTAINER"}]},
   "migrations":[{"new_sqlite_classes":["NoteContainer"],"tag":"v1"}],
-  "kv_namespaces":[{"binding":"OAUTH_KV","id":"REPLACE_WITH_NOTE_OAUTH_KV_ID"}]
+  "kv_namespaces":[{"binding":"OAUTH_KV","id":"d94b3cc5dc2340c498c87c946b423908"}]
 }
