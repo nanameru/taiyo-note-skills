@@ -131,14 +131,14 @@ function validate(config) {
   }
 
   oneOf(config.workflow?.outline_approval, ["interactive", "autonomous"], "workflow.outline_approval");
-  oneOf(config.workflow?.default_result, ["local_draft", "note_draft"], "workflow.default_result");
+  oneOf(config.workflow?.default_result, ["local_draft", "note_draft", "published"], "workflow.default_result");
   oneOf(config.workflow?.access_model, ["ask_each_time", "free", "paid", "member"], "workflow.access_model");
   oneOf(config.thumbnail?.mode, ["generate", "template", "source", "ask_each_time"], "thumbnail.mode");
   oneOf(config.thumbnail?.text_policy, ["short_title", "keyword", "none"], "thumbnail.text_policy");
   oneOf(config.schedule?.cadence, ["manual", "daily", "weekly", "custom"], "schedule.cadence");
-  oneOf(config.schedule?.runner, ["manual", "auto", "codex", "claude", "cron", "launchd", "ci"], "schedule.runner");
+  oneOf(config.schedule?.runner, ["manual", "auto", "gpt_work", "codex", "claude", "cron", "launchd", "ci"], "schedule.runner");
   oneOf(config.schedule?.on_missed, ["skip", "next_run"], "schedule.on_missed");
-  oneOf(config.schedule?.deliverable, ["ideas", "outline", "local_draft", "note_draft"], "schedule.deliverable");
+  oneOf(config.schedule?.deliverable, ["ideas", "outline", "local_draft", "note_draft", "published"], "schedule.deliverable");
 
   if (!Number.isInteger(config.schedule?.articles_per_run) ||
       config.schedule.articles_per_run < 1 ||
@@ -148,11 +148,17 @@ function validate(config) {
   if (config.schedule?.enabled && config.schedule.cadence === "manual") {
     errors.push("schedule.cadence cannot be manual when scheduling is enabled");
   }
-  if (config.safety?.publish_requires_fresh_confirmation !== true) {
-    errors.push("safety.publish_requires_fresh_confirmation must be true");
+  for (const field of ["publish_requires_fresh_confirmation", "allow_scheduled_publish"]) {
+    if (typeof config.safety?.[field] !== "boolean") errors.push(`safety.${field} must be boolean`);
   }
-  if (config.safety?.allow_scheduled_publish !== false) {
-    errors.push("safety.allow_scheduled_publish must be false");
+  if (config.schedule?.deliverable === "published") {
+    if (config.safety?.allow_scheduled_publish !== true || config.safety?.publish_requires_fresh_confirmation !== false) {
+      errors.push("scheduled publication requires explicit standing approval: allow_scheduled_publish=true and publish_requires_fresh_confirmation=false");
+    }
+    if (config.workflow?.access_model === "ask_each_time") errors.push("scheduled publication requires a resolved access_model");
+    if (config.workflow?.outline_approval !== "autonomous" || config.thumbnail?.require_review !== false || config.thumbnail?.mode === "ask_each_time") {
+      errors.push("scheduled publication requires autonomous outline and resolved thumbnail settings without per-run review");
+    }
   }
   if (config.safety?.store_credentials !== false) {
     errors.push("safety.store_credentials must be false");
@@ -185,6 +191,9 @@ function writeLocalGuard(files) {
 }
 
 function schedulerPrompt(config) {
+  const publication = config.schedule.deliverable === "published"
+    ? "The user has explicitly authorized recurring publication within the saved profile. After QA, publish within that scope without asking again. Verify the destination account and access/price/plan against the authorization; stop if unresolved or outside scope. Check recent articles for duplicates, publish at most once per article, and never retry an unknown publication result. Report the verified public URL."
+    : "Create only the requested deliverable. Do not publish unless the user explicitly changes this run to publication.";
   return `Use $note-publish for one recurring note.com content run.
 
 Project profile: .note-publish/config.json
@@ -193,9 +202,10 @@ Articles this run: ${config.schedule.articles_per_run}
 Timezone: ${config.schedule.timezone}
 
 Load and validate the saved profile. Use only configured and currently available sources.
-Create the requested ideas, outline, local draft, or note.com draft and an eyecatch when required.
+Create the requested content and an eyecatch when required.
+${publication}
 Write a run report under .note-publish/runs/.
-Never publish, send messages, expose credentials, or change permissions.
+Do not send unrelated messages, expose credentials, or change permissions.
 If a required source or note capability is unavailable, create a blocked report and preserve completed local work.
 `;
 }
