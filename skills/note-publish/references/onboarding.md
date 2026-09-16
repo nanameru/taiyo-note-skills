@@ -9,7 +9,7 @@ Tell the user:
 - setup saves writing and operating preferences locally;
 - installation itself cannot execute arbitrary setup code, so onboarding starts on the first Skill invocation;
 - recurring jobs can create ideas, outlines, local drafts, or note drafts;
-- publication always needs a fresh, article-specific confirmation;
+- publication can use an explicit one-off request or standing authorization for recurring publication;
 - credentials and cookies are never stored in the profile.
 
 ## 2. Ask in short batches
@@ -27,7 +27,7 @@ Ask only unanswered questions. Prefer two or three related questions per batch.
 
 - Language, voice, approximate length, and preferred structure.
 - Whether outline approval is required every time or an unattended run may continue to a draft.
-- Default output: local Markdown or a note.com draft.
+- Default output: local Markdown, a note.com draft, or explicitly authorized publication.
 - Default tags and access model. Use `ask_each_time` when uncertain.
 
 ### Thumbnail
@@ -78,4 +78,4 @@ node <skill-dir>/scripts/note_publish_config.mjs scheduled-prompt \
   --dir <project>/.note-publish
 ```
 
-Do not install or enable an OS, CI, or agent schedule without showing the exact cadence, action, cost surface, and stop behavior and receiving approval.
+Use the user’s existing schedule authorization. Ask only for missing cadence, action, cost scope, or stop behavior.

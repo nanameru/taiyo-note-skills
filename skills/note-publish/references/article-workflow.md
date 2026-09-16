@@ -68,6 +68,6 @@ Check:
 - eyecatch is exactly 1280×670 and readable;
 - editor and preview URLs correspond to the current draft;
 - paid/member settings match the current user decision;
-- the article remains unpublished until a fresh confirmation.
+- publication follows the user’s explicit one-off or standing authorization; draft-only requests remain unpublished.
 
 Return a concise run report with local paths, article key, editor/preview URL when available, access settings, sources, QA findings, and the exact next human action.

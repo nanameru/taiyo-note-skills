@@ -19,20 +19,25 @@ The scheduler prompt calls this Skill and the saved profile instead of embedding
 - source notes;
 - an outline;
 - a local Markdown draft;
-- a note.com draft when the configured runner has authorized note access.
+- a note.com draft when the configured runner has authorized note access;
+- a published article when recurring publication is explicitly authorized.
 
-Never publish, send messages, buy anything, change permissions, or expose preview credentials from a recurring run.
+A recurring run may publish when the user explicitly authorized it and the configured deliverable is `published`. Follow the Publication Gate in SKILL.md. Do not send unrelated messages, buy anything, change permissions, or expose preview credentials.
 
 ## Setup procedure
 
 1. Confirm cadence, timezone, articles per run, expected cost, sources, and output.
 2. Confirm whether the runner can access local files and the authenticated note connector.
 3. Show the exact scheduled prompt.
-4. Ask for approval before creating or enabling the scheduler entry.
+4. Create or enable the scheduler entry when already requested; ask only for missing scope or authorization.
 5. Run one manual dry run.
 6. Record where the schedule is managed and how to disable it.
 
 When a runner lacks note access, fall back to a local draft rather than failing the entire run. When sources are unavailable or insufficient, produce a blocked run report instead of inventing content.
+
+## GPT Work
+
+Local Skill edits do not automatically update GPT Work. Confirm that its installed note connector exposes authentication, draft creation, preview, and publication. Copy the approved workflow into the Work task or update its installed skill. Record the task URL. A local-only MCP is not proof of cloud access. Do not create a scheduled task that claims it can publish before verifying the required capabilities.
 
 ## Run report
 

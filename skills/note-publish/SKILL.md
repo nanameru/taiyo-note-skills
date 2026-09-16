@@ -1,6 +1,6 @@
 ---
 name: note-publish
-description: Set up and run a reusable note.com publishing workflow. Use when a user wants to configure note topics, audience, sources, writing style, recurring draft creation, thumbnail rules, or access settings; write, research, revise, or format a note article; create a local or note.com draft; or prepare an explicitly approved publication. On first use, run onboarding before article work.
+description: Set up and run a reusable note.com publishing workflow. Use when a user wants to configure note topics, audience, sources, writing style, recurring article creation and authorized publication, thumbnail rules, or access settings; write, research, revise, or format a note article; create a local or note.com draft; or prepare an explicitly approved publication. On first use, run onboarding before article work.
 ---
 
 # Note Publish
@@ -39,7 +39,7 @@ Read only the references needed for the current request. During a first setup, r
 5. Write and revise the complete article using the configured voice, length, structure, and exclusions.
 6. Create the configured eyecatch, normalize it to exactly `1280×670`, and inspect it.
 7. Save a local Markdown draft. If a compatible note connector is available and the configured result is `note_draft`, create or update a note draft.
-8. Return the title, draft location, note editor/preview URL when available, sources, eyecatch path, QA result, and remaining human decision.
+8. For an explicitly authorized publication, complete QA and publish within the approved scope. Return the verified public URL. Otherwise return the title, draft location, note editor/preview URL when available, sources, eyecatch path, QA result, and remaining human decision.
 
 ## Note Operation Rules
 
@@ -52,9 +52,11 @@ Read only the references needed for the current request. During a first setup, r
 
 ## Publication Gate
 
-Never publish from onboarding, a recurring run, or an old approval.
+Publish when the user explicitly requests publication, including standing authorization for recurring runs. User instructions take precedence over this Skill's default draft workflow. Do not ask again for an unchanged, already authorized scope.
 
-Publish only when the user gives a fresh, article-specific instruction after seeing the current title, access model, price when applicable, eyecatch, and preview. Reconfirm after any material body, price, plan, or eyecatch change. A scheduled job may create drafts but must never publish.
+For recurring publication, record the approved destination account, topics, cadence, articles per run, access model, and price/plan when applicable in the runner instructions or saved profile. Set `schedule.deliverable=published`, `safety.allow_scheduled_publish=true`, and `safety.publish_requires_fresh_confirmation=false` only when the user requests this mode. Resolve outline and thumbnail preferences for autonomous execution. Existing draft-only profiles remain draft-only until the user changes them.
+
+Ask only for missing decisions or a material expansion of the authorized scope. Check content, rendering, access settings, and duplicates before publication. Do not invent experience or publish on failed authentication. If a publication result is unknown, verify read-only before any further write; do not blindly retry.
 
 ## Configuration Commands
 
