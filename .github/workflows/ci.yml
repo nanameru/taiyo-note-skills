@@ -20,3 +20,18 @@ jobs:
           node-version: 22
       - run: npm test
       - run: npx --yes skills add . --list
+
+  remote-mcp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: remote/package-lock.json
+      - run: npm ci --prefix remote
+      - run: npm test --prefix remote
+      - run: npm run type-check --prefix remote
+      - run: docker build -t note-mcp-work:test remote
+      - run: docker run --rm -v "$PWD/remote/tests:/tests:ro" -e PYTHONPATH=/app note-mcp-work:test python -m unittest discover -s /tests -v

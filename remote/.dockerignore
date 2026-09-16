@@ -1,0 +1,5 @@
+*
+!Dockerfile
+!server.py
+!image_input.py
+!requirements.txt
