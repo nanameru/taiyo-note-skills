@@ -44,3 +44,13 @@ cases:
     source: [remote/worker/index.ts, remote/server.py]
     issues: [7]
     notes: "未実施。認証情報のCloudflare保存の承認、ローカルnote認証、専用OAuth設定が必要。"
+  - id: TC-005
+    title: "本文画像アップロード: 一時認証トークンを含む署名フィールドを全送信"
+    feature: "本文画像アップロード"
+    scenario: "一時認証トークンを含む署名フィールドを全送信"
+    status: done
+    priority: medium
+    type: regression
+    source: [remote/body_upload.py]
+    test_file: "remote/tests/test_body_upload.py"
+    issues: [7]

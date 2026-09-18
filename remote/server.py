@@ -16,7 +16,8 @@ from fastmcp.tools.tool_transform import ArgTransform
 from note_mcp import server as upstream
 from note_mcp.auth.session import SessionManager
 from note_mcp.models import Session
-from note_mcp.api.images import upload_body_image, upload_eyecatch_image
+from note_mcp.api.images import upload_eyecatch_image
+from body_upload import upload_body_image
 from image_input import decode_image
 
 ALLOWED = frozenset({

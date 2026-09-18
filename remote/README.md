@@ -39,3 +39,7 @@ npx wrangler deploy --dry-run
 noteのCookieは別途期限切れになります。再接続が必要な場合は公開を止めます。画像入力・ツール公開範囲・OAuthのテストは実投稿の成功を保証しません。GPT Workからの本番接続と画像付き記事の検証が完了するまでは、未接続として扱います。
 
 OAuthコードは同一所有者のsubstack-mcp（02fe53cの修正を含む）を再利用しています。
+
+## 本文画像の署名付きPOST互換修正
+
+`body_upload.py`は固定版note-mcpの本文画像処理を補正し、noteから返された全署名フィールド（`x-amz-security-token`を含む）をfileより前に送信する。レスポンスの署名情報はエラーへ転記しない。2026-09-18に実アップロードとCDN画像HTTP 200を確認。
