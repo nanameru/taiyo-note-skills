@@ -7,6 +7,7 @@ project:
 source_roots:
   - skills
   - tests
+  - remote
 
 cases:
   - id: TC-001
@@ -20,3 +21,36 @@ cases:
     test_file: "tests/config.test.mjs"
     issues: [1]
     notes: "初回未設定の検出、設定初期化、安全制約、定期実行プロンプト生成を npm test で検証する。"
+
+  - id: TC-003
+    title: "noteリモート接続のOAuthと画像入力を検証する"
+    feature: "GPT Work接続"
+    scenario: "認証フォーム・許可ユーザー・公開ツール範囲・画像入力を検証する"
+    status: done
+    priority: high
+    type: integration
+    source: [remote/worker/index.ts, remote/server.py, remote/image_input.py]
+    test_file: "remote/tests/test_remote.py"
+    issues: [7]
+    notes: "TypeScript 11件、Python 2件、Dockerビルド、HTTP経由13ツール取得を検証済み。本番検証はTC-004。"
+
+  - id: TC-004
+    title: "GPT Workからnote認証と画像付き記事操作を確認する"
+    feature: "GPT Work接続"
+    scenario: "専用OAuthで接続し、note認証・記事一覧・画像付き下書きを確認する"
+    status: todo
+    priority: high
+    type: integration
+    source: [remote/worker/index.ts, remote/server.py]
+    issues: [7]
+    notes: "未実施。認証情報のCloudflare保存の承認、ローカルnote認証、専用OAuth設定が必要。"
+  - id: TC-005
+    title: "本文画像アップロード: 一時認証トークンを含む署名フィールドを全送信"
+    feature: "本文画像アップロード"
+    scenario: "一時認証トークンを含む署名フィールドを全送信"
+    status: done
+    priority: medium
+    type: regression
+    source: [remote/body_upload.py]
+    test_file: "remote/tests/test_body_upload.py"
+    issues: [7]

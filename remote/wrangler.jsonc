@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "note-mcp",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-09-16",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {"enabled": false},
+  "containers": [{"class_name":"NoteContainer","image":"./Dockerfile","max_instances":1,"name":"note-mcp-backend"}],
+  "durable_objects": {"bindings":[{"class_name":"NoteContainer","name":"NOTE_CONTAINER"}]},
+  "migrations":[{"new_sqlite_classes":["NoteContainer"],"tag":"v1"}],
+  "kv_namespaces":[{"binding":"OAUTH_KV","id":"d94b3cc5dc2340c498c87c946b423908"}]
+}
