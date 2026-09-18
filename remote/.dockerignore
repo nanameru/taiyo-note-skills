@@ -2,4 +2,5 @@
 !Dockerfile
 !server.py
 !image_input.py
+!body_upload.py
 !requirements.txt
